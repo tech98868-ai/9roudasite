@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9rouda Hub</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Changa&display=swap" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/gta" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'GTA', 'Changa', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #ffffff, #000000);
+      color: #111;
+      transition: background 0.5s, color 0.5s;
+      overflow-x: hidden;
+    }
+
+    .dark-mode {
+      background: #000 !important;
+      color: #fff !important;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .time {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      font-size: 18px;
+      color: #ff6666;
+    }
+
+    .switch {
+      position: fixed;
+      top: 10px;
+      left: 60px;
+      cursor: pointer;
+      font-size: 22px;
+    }
+
+    .logo {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      height: 30px;
+      width: 40px;
+      z-index: 100;
+    }
+
+    /* Style pour la vidéo */
+    .video-container {
+      margin: 20px auto;
+      max-width: 800px;
+    }
+    
+    .video-container video {
+      width: 100%;
+      border-radius: 12px;
+      border: 3px solid #ff6666;
+    }
+
+    .icon-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .icon {
+      width: 100px;
+      height: 100px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s;
+      border: 2px solid #ff6666;
+    }
+
+    .icon:hover {
+      transform: scale(1.1);
+    }
+
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 30px auto;
+      max-width: 900px;
+    }
+
+    .image-gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 3px solid #ff6666;
+      transition: transform 0.3s ease;
+    }
+
+    .image-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .gender-select, .rating, .comment-box, .footer, .insta-link {
+      margin-top: 20px;
+    }
+
+    .comment-box input {
+      padding: 10px;
+      margin: 5px;
+      width: 200px;
+    }
+
+    .comment-box button {
+      padding: 8px 16px;
+      background-color: #ff6666;
+      border: none;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .comment {
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 10px;
+    }
+
+    .notif {
+      position: fixed;
+      bottom: 10px;
+      right: 10px;
+      background: #222;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .footer {
+      color: #ff6666;
+      font-size: 14px;
+    }
+
+    .insta-link {
+      color: #ff6666;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .rating span {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ==== SHOP STYLE ==== */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      text-align: center;
+      border: 2px solid #ff6666;
+    }
+
+    .dark-mode .product-card {
+      background: #222;
+      color: white;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+
+    .product-card .price {
+      color: #ff6666;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .product-card button {
+      padding: 8px 16px;
+      background-color: #ff6666;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <img class="logo" src="logo 9rouda.jpg" alt="Site Logo">
+  <button class="switch" onclick="toggleDarkMode()">🌗</button>
+
+  <div class="time" id="clock">bitaw9it 9rouda city</div>
+
+  <div class="container">
+    <h1>N*K OMO ELI YAKRAHNA </h1>
+    
+    <!-- Vidéo locale ajoutée ici -->
+    <div class="video-container">
+      <video controls autoplay muted>
+        <source src="vd 9rouda.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas les vidéos HTML5.
+      </video>
+    </div>
+
+    <div class="image-gallery">
+      <img id="img1" src="495075550_1758794511705051_2982227584854574641_n.jpg" alt="far7a" />
+      <img id="img2" src="9rouda 1.jpg" alt="Image 2" />
+      <img id="img3" src="9rouda 2.jpg" alt="Image 3" />
+      <img id="img4" src="9rouda 3.jpg" alt="Image 4" />
+      <img id="img5" src="9rouda 4.jpg" alt="Image 5" />
+      <img id="img6" src="9rouda 5.jpg" alt="Image 6" />
+      <img id="img7" src="9rouda 6.jpg" alt="Image 7" />
+      <img id="img8" src="9rouda 7.jpg" alt="Image 8" />
+      <img id="img9" src="9rouda 8.jpg" alt="Image 9" />
+      <img id="img10" src="9rouda 9.jpg" alt="Image 10" />
+      <img id="img11" src="9rouda 10.jpg" alt="Image 11" />
+      <img id="img12" src="9rouda 11.jpg" alt="Image 12" />
+    </div>
+
+    <!-- ==== SHOP SECTION ==== -->
+    <h2 style="margin-top: 40px; color: #ca2020;">🛒 Shop</h2>
+    <div class="shop-grid">
+      <div class="product-card">
+        <img src="produit1.jpg" alt="Produit 1">
+        <h3>3la 9rib</h3>
+        <p class="price">00.00 TND</p>
+        <button onclick="goTo('bannie.html')">echri</button>
+      </div>
+      <div class="product-card">
+        <img src="produit2.jpg" alt="Produit 2">
+        <h3>3la 9ib zeda</h3>
+        <p class="price">00.00 TND</p>
+        <button onclick="goTo('bannie.html')">echri</button>
+      </div>
+    </div>
+
+    <div class="icon-grid">
+      <div class="icon" onclick="goTo('5alilos.html')">5alilos</div>
+      <div class="icon" onclick="goTo('abdel.html')">Abdel S</div>
+      <div class="icon" onclick="goTo('iyed.html')">Iyed</div>
+      <div class="icon" onclick="goTo('ta7to7a.html')">Ta7to7a</div>
+      <div class="icon" onclick="goTo('ka7la.html')">Ka7la</div>
+      <div class="icon" onclick="goTo('chabacha.html')">Chabacha</div>
+      <div class="icon" onclick="goTo('sardina.html')">Sardina</div>
+      <div class="icon" onclick="goTo('chi5na.html')">Chi5na</div>
+      <div class="icon" onclick="goTo('tabtab.html')">tabtab</div>
+      <div class="icon" onclick="showNotif('3la 9rib')">gadour</div>
+      <div class="icon" onclick="showNotif('3la 9rib')">joe</div>
+      <div class="icon" onclick="showNotif(' 3la 9rib chbik rkik')">3ayed</div>
+      <div class="icon" onclick="showNotif( '3la 9rib')">scarface</div>
+      <div class="icon" onclick="showNotif(' le wo 3andek amal hhhhhhhh ')">admin</div>
+      <div class="icon" onclick="goTo('5oled.html')">found 9rouda</div>
+      <div class="icon" onclick="goTo('mono9rouda.html')">mono9rouda</div>
+      <div class="icon" onclick="goTo('quiz.html')">9rouda quiz</div>
+      <div class="icon" onclick="goTo('carta.html')">4ekeret el 9rouda</div>
+      <div class="icon" onclick="showNotif('ti maw 9olna 3la 9rib chbik rkik')">el jdid 3la 9rib</div>
+      <div class="icon" onclick="showNotif('Coming soon...')">Coming Soon</div>
+    </div>
+
+    <div class="gender-select">
+      <label>Select Gender:</label>
+      <select id="gender">
+        <option value="9ered">9ered</option>
+        <option value="9erda">9erda</option>
+      </select>
+    </div>
+    <div class="comment-box">
+      <input type="text" id="username" placeholder="Your Name" />
+      <input type="text" id="comment" placeholder="Leave a comment" />
+      <button onclick="saveComment()">Post</button>
+      <div id="comments"></div>
+    </div>
+
+    <div class="rating">
+      <label>a3ti rayk :</label>
+      <span onclick="rate(1)">⭐</span>
+      <span onclick="rate(2)">⭐</span>
+      <span onclick="rate(3)">⭐</span>
+      <span onclick="rate(4)">⭐</span>
+      <span onclick="rate(5)">⭐</span>
+      <div id="rating-display"></div>
+    </div>
+
+    <div>
+      <button onclick="showNotif('3lh tconntacti fina ..metwa7achna')">Contact Us</button>
+      <button onclick="showNotif('tlawej 3lina bta3 chnia')">About Us</button>
+    </div>
+
+    <a class="insta-link" href="https://www.instagram.com/3tech3_9roudaaaa" target="_blank">Follow us on Instagram</a>
+
+    <div class="footer">&copy; 2025 | tesra9 7aja in3al9ok men ch3ar termtek</div>
+
+    <div class="notif" id="notif"></div>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById('clock').innerText = 'bitaw9it 9rouda city: ' + now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+
+    function showNotif(msg) {
+      const notif = document.getElementById('notif');
+      notif.innerText = msg;
+      notif.style.display = 'block';
+      setTimeout(() => notif.style.display = 'none', 4000);
+    }
+
+    setTimeout(() => {
+      Swal.fire({
+        title: 'مبروك!',
+        text: 'ربحت معانا مطلقة عراقية! 🧕',
+        imageUrl: 'motal9a.jpg',
+        imageWidth: 200,
+        imageHeight: 200,
+        confirmButtonText: 'Close'
+      });
+    }, 10000);
+
+    function goTo(page) {
+      location.href = page;
+    }
+
+    function rate(stars) {
+      document.getElementById('rating-display').innerText = `You rated: ${stars} star(s)`;
+      localStorage.setItem('rating', stars);
+    }
+
+    function saveComment() {
+      const name = document.getElementById('username').value;
+      const gender = document.getElementById('gender').value;
+      const comment = document.getElementById('comment').value;
+      const comments = JSON.parse(localStorage.getItem('comments') || '[]');
+      comments.push({ name, gender, comment });
+      localStorage.setItem('comments', JSON.stringify(comments));
+      loadComments();
+    }
+
+    function loadComments() {
+      const comments = JSON.parse(localStorage.getItem('comments') || '[]');
+      const container = document.getElementById('comments');
+      container.innerHTML = '';
+      comments.forEach(c => {
+        container.innerHTML += `<div class='comment'><strong>${c.name} (${c.gender}):</strong> ${c.comment}</div>`;
+      });
+    }
+
+    loadComments();
+    if (localStorage.getItem('rating')) {
+      document.getElementById('rating-display').innerText = `You rated: ${localStorage.getItem('rating')} star(s)`;
+    }
+  </script>
+</body>
+<script>
+  window.onload = function() {
+    const password = prompt("het j3ala (password)");
+    if (password !== "9rouda ftw") {
+      alert("8alet ya mzamer hhhhhhhhhh orej 3la n*mi ");
+      window.location.href = "https://youtu.be/YoYGn6hUg7c?si=0nKwwKa3ldGiA1Ua";
+    }
+  }
+</script>
+</html>
